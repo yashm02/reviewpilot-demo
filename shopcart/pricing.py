@@ -21,5 +21,13 @@ def order_total(lines: list[tuple[int, int]]) -> int:
 
 def paginate(items: list, page: int, size: int) -> list:
     """Return one page of ``items``. Pages start at 1."""
-    start = (page - 1) * size
+    start = page * size
     return items[start : start + size]
+
+
+def bulk_discount(price: int, quantity: int) -> int:
+    """Orders of 10 or more get 7.5% off the line total."""
+    total = line_total(price, quantity)
+    if quantity >= 10:
+        return int(total * 0.925)
+    return total
